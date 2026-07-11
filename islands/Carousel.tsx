@@ -3,11 +3,18 @@ import { CarouselSec, CarouselSecProps } from "../components/CarouselSec.tsx";
 
 const sections: CarouselSecProps[] = [
   {
-    alt: "Blog",
-    caption: "Jake's Blog",
-    href: "https://blog.jakesportfolio.dev/",
-    linkText: "blog.jakesportfolio.dev",
-    srcName: "/portfolio-screenshots/blog",
+    alt: "SchoolAI",
+    caption: "SchoolAI",
+    href: "https://app.schoolai.com/",
+    linkText: "app.schoolai.com",
+    srcName: "/portfolio-screenshots/schoolai",
+  },
+  {
+    alt: "Solar System Generator",
+    caption: "Solar System Generator",
+    href: "https://jakeave.github.io/star-system-generator/",
+    linkText: "jakeave.github.io/star-system-generator",
+    srcName: "/portfolio-screenshots/solar-system-generator",
   },
   {
     alt: "Evercast",
@@ -17,11 +24,19 @@ const sections: CarouselSecProps[] = [
     srcName: "/portfolio-screenshots/evercast-small",
   },
   {
-    alt: "Mezmorizer",
-    caption: "Memorizer App",
-    href: "https://mezmorizer.deno.dev/",
-    linkText: "mezmorizer.deno.dev",
-    srcName: "/portfolio-screenshots/mezmorizer",
+    alt: "ComeUntoChrist.org",
+    caption: "ComeUntoChrist.org",
+    href: "https://www.churchofjesuschrist.org/comeuntochrist",
+    linkText: "ComeUntoChrist.org",
+    srcName: "/portfolio-screenshots/comeuntochrist",
+  },
+  {
+    alt: "Consulate of Spain in Los Angeles",
+    caption: "Conosulate of Spain",
+    href:
+      "https://www.exteriores.gob.es/Consulados/losangeles/en/Paginas/index.aspx",
+    linkText: "exteriores.gob.es",
+    srcName: "/portfolio-screenshots/consulate",
   },
   {
     alt: "Synthima Password",
@@ -31,18 +46,46 @@ const sections: CarouselSecProps[] = [
     srcName: "/portfolio-screenshots/password-generator",
   },
   {
+    alt: "P2P Message",
+    caption: "P2P Message",
+    href: "https://p2p-message.jakeave.deno.net/",
+    linkText: "p2p-message.jakeave.deno.net",
+    srcName: "/portfolio-screenshots/p2p-message",
+  },
+  {
+    alt: "Book of Mormon Compare",
+    caption: "Book of Mormon Compare",
+    href: "https://bofm.scripturecompare.org/witnesses/1?v1=pm&v2=2013",
+    linkText: "bofm.scripturecompare.org",
+    srcName: "/portfolio-screenshots/book-of-mormon-compare",
+  },
+  {
+    alt: "tic-tac-toe",
+    caption: "tic-tac-toe",
+    href: "https://jakeave.github.io/tic-tac-toe/",
+    linkText: "jakeave.github.io/tic-tac-toe/",
+    srcName: "/portfolio-screenshots/tic-tac-toe",
+  },
+  {
+    alt: "Blog",
+    caption: "Jake's Blog",
+    href: "https://blog.jakesportfolio.dev/",
+    linkText: "blog.jakesportfolio.dev",
+    srcName: "/portfolio-screenshots/blog",
+  },
+  {
+    alt: "Mezmorizer",
+    caption: "Memorizer App",
+    href: "https://mezmorizer.deno.dev/",
+    linkText: "mezmorizer.deno.dev",
+    srcName: "/portfolio-screenshots/mezmorizer",
+  },
+  {
     alt: "Bingasaurus app",
     caption: "Bingasaurus app",
     href: "https://github.com/JakeAve/bingasaurus",
     linkText: "github.com/JakeAve/bingasaurus",
     srcName: "/portfolio-screenshots/bingasaurus",
-  },
-  {
-    alt: "ComeUntoChrist.org",
-    caption: "ComeUntoChrist.org",
-    href: "https://www.churchofjesuschrist.org/comeuntochrist",
-    linkText: "ComeUntoChrist.org",
-    srcName: "/portfolio-screenshots/comeuntochrist",
   },
   {
     alt: "Text Compare",
@@ -57,13 +100,6 @@ const sections: CarouselSecProps[] = [
     href: "https://tehbots.news/",
     linkText: "TehBots.news",
     srcName: "/portfolio-screenshots/tehbotsnews",
-  },
-  {
-    alt: "tic-tac-toe",
-    caption: "tic-tac-toe",
-    href: "https://jakeave.github.io/tic-tac-toe/",
-    linkText: "jakeave.github.io/tic-tac-toe/",
-    srcName: "/portfolio-screenshots/tic-tac-toe",
   },
   {
     alt: "GL Link",
@@ -93,14 +129,6 @@ const sections: CarouselSecProps[] = [
       "https://www.exteriores.gob.es/Consulados/losangeles/en/Paginas/index.aspx",
     linkText: "youngliving.com",
     srcName: "/portfolio-screenshots/ylknowledgebase-medium",
-  },
-  {
-    alt: "Consulate of Spain in Los Angeles",
-    caption: "Conosulate of Spain",
-    href:
-      "https://www.exteriores.gob.es/Consulados/losangeles/en/Paginas/index.aspx",
-    linkText: "exteriores.gob.es",
-    srcName: "/portfolio-screenshots/consulate",
   },
 ];
 

@@ -1,4 +1,4 @@
-import "$std/dotenv/load.ts";
+import "@std/dotenv/load";
 
 const dirs = ["./static/portfolio-screenshots"];
 
