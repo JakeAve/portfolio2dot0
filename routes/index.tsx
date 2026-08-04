@@ -124,7 +124,7 @@ export default function Home(_props: PageProps<HomeProps>) {
           >
             <h2
               id="lets_link_up"
-              class="text-gray-100 text-5xl md:text-6xl lg:text-7xl font-display mix-blend-color-dodge"
+              class="text-yellow-300 text-5xl md:text-6xl lg:text-7xl font-display"
             >
               Let's link up
             </h2>
@@ -144,4 +144,3 @@ export default function Home(_props: PageProps<HomeProps>) {
     </>
   );
 }
-
