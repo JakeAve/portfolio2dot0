@@ -10,6 +10,7 @@ import Animations from "../islands/Animations.tsx";
 import { SkillsListItem } from "../components/SkillsListItem.tsx";
 import ContactForm from "../islands/ContactForm.tsx";
 import PageLoading from "../islands/PageLoading.tsx";
+import Linework from "../islands/Linework.tsx";
 
 interface HomeProps {
   start: number;
@@ -116,22 +117,14 @@ export default function Home(_props: PageProps<HomeProps>) {
           <Carousel />
         </FullHeightSection>
         <FullHeightSection class="relative">
-          <video
-            class="absolute top-0 left-0 z-0 object-cover w-full h-full brightness-50 contrast-75"
-            src="/videos/sea-960x540.mp4"
-            controls={false}
-            autoPlay
-            loop
-            playsInline
-            muted
-          />
+          <Linework />
           <div
             data-animation="animate__flipInX"
-            class="items-center justify-center p-8 pb-8 m-auto mb-16 text-gray-100 bg-gray-900 max-w-screen-md glass-form justify-items-center grid rounded-md gap-4 md:gap-8 backdrop-blur backdrop-brightness-75"
+            class="items-center justify-center p-6 m-auto my-20 text-gray-100 bg-gray-900 max-w-xl glass-form justify-items-center grid rounded-md gap-3 md:gap-5 backdrop-blur backdrop-brightness-75"
           >
             <h2
               id="lets_link_up"
-              class="text-gray-100 text-6xl md:text-8xl lg:text-9xl font-display mix-blend-color-dodge"
+              class="text-gray-100 text-5xl md:text-6xl lg:text-7xl font-display mix-blend-color-dodge"
             >
               Let's link up
             </h2>
