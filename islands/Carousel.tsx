@@ -125,8 +125,7 @@ const sections: CarouselSecProps[] = [
   {
     alt: "Young Living Knowledge Base",
     caption: "Young Living Knowledge Base",
-    href:
-      "https://www.exteriores.gob.es/Consulados/losangeles/en/Paginas/index.aspx",
+    href: "https://www.youngliving.com/",
     linkText: "youngliving.com",
     srcName: "/portfolio-screenshots/ylknowledgebase-medium",
   },
