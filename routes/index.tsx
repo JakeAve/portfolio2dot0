@@ -60,40 +60,49 @@ export default function Home(_props: PageProps<HomeProps>) {
             data-animation="animate__fadeInRight"
             class="px-4 py-2 my-4 text-3xl bg-gray-100/20 rounded max-w-screen-md md:text-4xl dark:bg-gray-900/20 backdrop-blur dark:mix-blend-overlay"
           >
-            I'm a full-stack Javascript developer with a background in business,
-            media and SAAS. I have experience in the following technologies:
+            I'm a full-stack engineer with 8+ years scaling Node.js and
+            TypeScript services, now focused on LLM and agent infrastructure —
+            MCP servers, agent SDKs, and LLM observability. I work in these
+            technologies:
           </p>
           <ul class="flex flex-row flex-wrap py-2 my-4 gap-2 max-w-screen-md">
             {[
+              "MCP",
+              "LangGraph",
+              "Agent Orchestration",
+              "A2A",
+              "LLM Observability",
+              "Prompt Versioning",
+              "Model Evaluation",
+              "Speech-to-Text",
+              "Ollama",
               "AWS",
+              "CI/CD",
               "CSS",
-              "CircleCI",
+              "Datadog",
               "Deno",
               "Docker",
-              "DynamoDB",
               "ExpressJS",
-              "Electron",
-              "Git",
+              "Firebase",
+              "Fresh",
               "GraphQL",
               "HTML",
               "Jest",
               "Kubernetes",
-              "Mocha",
               "MongoDB",
               "Next.js",
               "Node.js",
+              "OAuth",
               "Postgres",
+              "RBAC",
               "React",
-              "REDUX",
+              "Redis",
               "RESTful APIs",
-              "SASS",
-              "Socket.io",
-              "Svelte",
               "THREE JS",
               "Tailwind",
               "Typescript",
               "WebRTC",
-              "Web3",
+              "WebSockets",
             ].map((text) => <SkillsListItem text={text} />)}
           </ul>
         </FullHeightSection>
