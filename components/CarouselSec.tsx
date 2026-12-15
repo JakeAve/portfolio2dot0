@@ -6,14 +6,20 @@ export interface CarouselSecProps {
   href: string;
   linkText: string;
   caption: string;
+  hasDark?: boolean;
 }
 
 export function CarouselSec(props: CarouselSecProps) {
-  const { alt, caption, href, linkText, srcName } = props;
+  const { alt, caption, hasDark, href, linkText, srcName } = props;
   return (
     <div class="flex flex-col items-center gap-2">
       <figure>
-        <ResponsiveImg srcName={srcName} alt={alt} class="" />
+        <ResponsiveImg
+          srcName={srcName}
+          hasDark={hasDark}
+          alt={alt}
+          class=""
+        />
         <figcaption class="mt-2 text-lg text-center text-gray-100">
           {caption}
         </figcaption>
