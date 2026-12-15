@@ -1,0 +1,144 @@
+<!doctype html>
+<!-- Source for static/email/*.gif. Email clients can't run canvas or load web
+     fonts, so the Linework.tsx motif and display heading are baked into animated GIFs (CSS animation doesn't work
+     in Gmail). Outlook shows only frame 1, so every frame is a full composition.
+     Regenerate: deno task email-art -->
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Raleway+Dots&display=block"
+  rel="stylesheet" />
+<style>
+html,
+body {
+  margin: 0;
+  background: #171717;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+}
+</style>
+<canvas></canvas>
+<pre id="out" hidden></pre>
+<script src="gif.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const title = q.get("title");
+const W = 600, H = title ? 340 : 120, S = title ? 1.5 : 2;
+const FRAMES = 20, DELAY = 10; // hundredths of a second
+const cv = document.querySelector("canvas");
+cv.width = W * S;
+cv.height = H * S;
+cv.style.width = W + "px";
+cv.style.height = H + "px";
+const ctx = cv.getContext("2d", { willReadFrequently: true });
+ctx.scale(S, S);
+const gold = ctx.createLinearGradient(0, 0, W, H);
+[[0, "#f59e0b"], [.42, "#fcd34d"], [.62, "#fbbf24"], [1, "#be123c"]]
+  .forEach(([o, c]) => gold.addColorStop(o, c));
+ctx.strokeStyle = gold;
+const cx = W / 2, cy = H / 2;
+
+// same hypotrochoid as islands/Linework.tsx
+// A rosette repeats every 2PI / (lobes * turns + 1), so turning it that far
+// over one loop is seamless. dir: 1 clockwise, -1 counter. Points are rotated
+// (not the canvas) so the gold gradient stays put.
+function rosette(t, dir, radius, lobes, alpha, turns, width = .6) {
+  const spin = dir * t * Math.PI * 2 / (lobes * turns + 1);
+  const r = radius / lobes, k = (lobes - 1) + 1 / turns, seg = 340 * turns;
+  ctx.globalAlpha = alpha;
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  for (let i = 0; i <= seg; i++) {
+    const a = i / seg * Math.PI * 2 * turns;
+    const px = (radius - r) * Math.cos(a) + r * Math.cos(a * k);
+    const py = (radius - r) * Math.sin(a) - r * Math.sin(a * k);
+    const x = cx + px * Math.cos(spin) - py * Math.sin(spin);
+    const y = cy + px * Math.sin(spin) + py * Math.cos(spin);
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  }
+  ctx.stroke();
+}
+
+function diamond(x, y, d) {
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = gold;
+  ctx.beginPath();
+  ctx.moveTo(x, y - d);
+  ctx.lineTo(x + d, y);
+  ctx.lineTo(x, y + d);
+  ctx.lineTo(x - d, y);
+  ctx.fill();
+}
+
+function draw(t) { // t: 0..1 through the loop
+  ctx.globalCompositeOperation = "source-over";
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "#171717";
+  ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = "lighter";
+  if (title) {
+    // sunburst
+    ctx.globalAlpha = .16;
+    ctx.lineWidth = .7;
+    ctx.beginPath();
+    for (let i = 0; i < 96; i++) {
+      const a = (i + t) / 96 * Math.PI * 2;
+      ctx.moveTo(cx + 150 * Math.cos(a), cy + 150 * Math.sin(a));
+      ctx.lineTo(cx + 420 * Math.cos(a), cy + 420 * Math.sin(a));
+    }
+    ctx.stroke();
+    rosette(t, 1, 165, 12, .5, 14);
+    rosette(t, -1, 128, 7, .55, 16);
+    // center hush so the heading reads
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+    const v = ctx.createRadialGradient(cx, cy, 0, cx, cy, 190);
+    v.addColorStop(0, "rgba(23,23,23,.98)");
+    v.addColorStop(.55, "rgba(23,23,23,.86)");
+    v.addColorStop(1, "rgba(23,23,23,0)");
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(1.5, .62);
+    ctx.translate(-cx, -cy);
+    ctx.fillStyle = v;
+    ctx.fillRect(-W, -H, W * 3, H * 3);
+    ctx.restore();
+    ctx.font = "58px 'Raleway Dots'";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#fcd34d";
+    // double pass thickens the dotted hairlines
+    ctx.fillText(title, cx, cy);
+    ctx.fillText(title, cx + .6, cy);
+    diamond(cx, cy - 48, 5);
+    diamond(cx, cy + 46, 5);
+  } else {
+    rosette(t, 1, 52, 7, .9, 8);
+    ctx.globalAlpha = .7;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (const dir of [-1, 1]) {
+      for (const [dy, len] of [[-6, 150], [0, 220], [6, 150]]) {
+        ctx.moveTo(cx + dir * 66, cy + dy);
+        ctx.lineTo(cx + dir * (66 + len), cy + dy);
+      }
+    }
+    ctx.stroke();
+    diamond(cx - 298 + 6, cy, 4);
+    diamond(cx + 298 - 6, cy, 4);
+  }
+}
+
+document.fonts.load("56px 'Raleway Dots'").then((fonts) => {
+  if (!fonts.length) return; // no GIF beats a fallback-font heading
+  const frames = [];
+  for (let f = 0; f < FRAMES; f++) {
+    draw(f / FRAMES);
+    frames.push(ctx.getImageData(0, 0, cv.width, cv.height).data);
+  }
+  const bytes = encodeGif(frames, cv.width, cv.height, DELAY);
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  document.getElementById("out").textContent = "GIF:" + btoa(bin) + ":END";
+});
+</script>
