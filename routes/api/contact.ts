@@ -1,3 +1,4 @@
+import { confirmationEmail, escapeHtml } from "../../utils/emails.ts";
 import { resendEmail } from "../../utils/resend.ts";
 
 export interface FormFields {
@@ -34,7 +35,9 @@ async function sendEmail(name: string, email: string, content: string) {
     from: Deno.env.get("FROM_EMAIL") as string,
     to: [Deno.env.get("TO_EMAIL") as string],
     subject: `Inquiry from ${name} on jakesportfolio.dev`,
-    html: content + `<br><br>name: ${name}<br><br>email: ${email}`,
+    html: `${escapeHtml(content)}<br><br>name: ${
+      escapeHtml(name)
+    }<br><br>email: ${escapeHtml(email)}`,
   });
 
   if (!myEmail.ok) {
@@ -48,14 +51,7 @@ async function sendEmail(name: string, email: string, content: string) {
       from: Deno.env.get("FROM_EMAIL") as string,
       to: [email],
       subject: `Confirmation from jakesportfolio.dev`,
-      html: `Thank you for your inquiry ${name || "Whatever your name is"},
-      <br><br>
-      This is an automatic response from https://www.jakesportfolio.dev/ to confirm your inquiry has been sent to the overlord.
-      <br><br>
-      Best,
-      <br>
-      Jake's mail robot
-      `,
+      html: confirmationEmail(name),
     });
     if (!clientEmail.ok) {
       const json = await clientEmail.json();

@@ -3,21 +3,20 @@ interface ResendEmail {
   to: string[];
   subject: string;
   html: string;
+  attachments?: {
+    filename: string;
+    content: string;
+    content_id: string;
+  }[];
 }
 
-export function resendEmail(resendEmail: ResendEmail) {
-  const { from, to, subject, html } = resendEmail;
+export function resendEmail(email: ResendEmail) {
   return fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${Deno.env.get("RESEND_KEY") as string}`,
     },
-    body: JSON.stringify({
-      from,
-      to,
-      subject,
-      html,
-    }),
+    body: JSON.stringify(email),
   });
 }
