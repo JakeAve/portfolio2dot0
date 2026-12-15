@@ -44,8 +44,8 @@ export function confirmationEmail(name: string, art = hosted) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;border:1px solid ${GRAY_700};">
   <tr><td style="padding:8px;">${img("confirmation", "Let's link up")}</td></tr>
   <tr><td align="center" style="padding:8px 24px;font-family:${SERIF};font-size:17px;line-height:1.7;color:${GRAY_100};">
-    <p style="margin:0 0 16px;font-size:22px;">Thank you for your inquiry, ${
-    escapeHtml(name || "Whatever your name is")
+    <p style="margin:0 0 16px;font-size:22px;word-break:break-word;overflow-wrap:anywhere;">Thank you for your inquiry, ${
+    escapeHtml(String(name || "Whatever your name is").slice(0, 100))
   }.</p>
     <p style="margin:0 0 24px;">This is an automatic response from ${
     link("jakesportfolio.dev")

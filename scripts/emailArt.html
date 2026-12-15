@@ -129,7 +129,8 @@ function draw(t) { // t: 0..1 through the loop
   }
 }
 
-document.fonts.load("56px 'Raleway Dots'").then(() => {
+document.fonts.load("56px 'Raleway Dots'").then((fonts) => {
+  if (!fonts.length) return; // no GIF beats a fallback-font heading
   const frames = [];
   for (let f = 0; f < FRAMES; f++) {
     draw(f / FRAMES);
