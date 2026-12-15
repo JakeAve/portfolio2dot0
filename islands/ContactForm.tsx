@@ -154,6 +154,7 @@ export default function ContactForm({ captchaSiteKey }: ContactFormProps) {
       const resp = await fetch("/api/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
+        signal: AbortSignal.timeout(15000), // a stalled request must reach the failure path
         body: JSON.stringify({
           name,
           email,
@@ -206,7 +207,7 @@ export default function ContactForm({ captchaSiteKey }: ContactFormProps) {
     <div
       ref={root}
       data-pending={intro === "pending" ? "" : undefined}
-      class={`contact ${intro === "enter" ? "enter" : ""} ${
+      class={`contact ${w > 0 ? "framed" : ""} ${intro === "enter" ? "enter" : ""} ${
         phase === "sending" ? "sending" : ""
       } ${sent ? "sent" : ""}`}
     >

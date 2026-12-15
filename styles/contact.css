@@ -126,6 +126,10 @@
   transform: scale(1.8);
 }
 
+.contact:not(.framed) .contact-body {
+  background: var(--color-surface); /* until the SVG frame supplies it */
+}
+
 .contact-body {
   position: relative;
   padding: var(--space-6) var(--space-4) var(--space-5);
