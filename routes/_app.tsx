@@ -13,7 +13,7 @@ export default function App({ Component }: PageProps) {
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Belgrano&family=Handjet:wght@300&family=Lato:wght@100;300;400&family=Monoton&family=Raleway+Dots&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Belgrano&family=Handjet:wght@300&family=Lato:wght@100;300;400;700&family=Monoton&family=Raleway+Dots&display=swap"
           rel="stylesheet"
         />
         <link rel="stylesheet" href="/animate.css" />
@@ -22,6 +22,8 @@ export default function App({ Component }: PageProps) {
           src={`https://www.google.com/recaptcha/api.js?render=${
             Deno.env.get("CAPTCHA_SITE_KEY")
           }`}
+          async
+          defer
         >
         </script>
         <meta name="description" content="Jake's developer portfolio" />

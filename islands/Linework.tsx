@@ -15,6 +15,8 @@ export default function Linework() {
     if (!cv || !sec || !ctx) return;
 
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // dark: gold light on a night plate; light: darker gold ink on paper
+    const scheme = matchMedia("(prefers-color-scheme: dark)");
 
     let W = 0, H = 0, grad: CanvasGradient | null = null;
     let running = false, t = 0;
@@ -30,9 +32,10 @@ export default function Linework() {
       cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       grad = ctx.createLinearGradient(0, 0, W, H);
-      grad.addColorStop(0, "#f59e0b");
-      grad.addColorStop(.42, "#fcd34d");
-      grad.addColorStop(.62, "#fbbf24");
+      const dark = scheme.matches;
+      grad.addColorStop(0, dark ? "#f59e0b" : "#b45309");
+      grad.addColorStop(.42, dark ? "#fcd34d" : "#a16207");
+      grad.addColorStop(.62, dark ? "#fbbf24" : "#b7791f");
       grad.addColorStop(1, "#be123c");
       if (reduced) draw();
     };
@@ -118,23 +121,26 @@ export default function Linework() {
     function draw() {
       ctx!.globalCompositeOperation = "source-over";
       ctx!.globalAlpha = 1;
-      ctx!.fillStyle = "#171717";
+      const dark = scheme.matches;
+      ctx!.fillStyle = dark ? "#171717" : "#f7f2e6";
       ctx!.fillRect(0, 0, W, H);
 
-      ctx!.globalCompositeOperation = "lighter"; // overlaps ignite -> interference reads as light
+      // dark: overlaps ignite -> interference reads as light; paper: ink darkens
+      ctx!.globalCompositeOperation = dark ? "lighter" : "multiply";
       ctx!.strokeStyle = grad!;
       ctx!.lineWidth = 1;
       ctx!.lineJoin = "round";
 
       const lines = Math.round(Math.min(34, Math.max(16, H / 26)));
       const ph = t * 0.00021 + s.sx * 7.0;
-      family(1, ph, lines, .40);
-      family(-1, ph * 0.83 + 2, lines, .34);
+      const k = dark ? 1 : 1.5; // ink needs more body than light does
+      family(1, ph, lines, .40 * k);
+      family(-1, ph * 0.83 + 2, lines, .34 * k);
 
       const R = Math.min(W, H) * 0.60;
       const spin = t * 0.00007 + s.sx * 2.2;
-      rosette(R, 7, spin, .26, 16);
-      rosette(R * 1.3, 12, -spin * 0.6, .16, 14);
+      rosette(R, 7, spin, .26 * k, 16);
+      rosette(R * 1.3, 12, -spin * 0.6, .16 * k, 14);
 
       // center hush: keeps the card legible, edges stay gilded
       ctx!.globalCompositeOperation = "source-over";
@@ -147,9 +153,10 @@ export default function Linework() {
         H / 2,
         Math.max(W, H) * 0.62,
       );
-      v.addColorStop(0, "rgba(23,23,23,.92)");
-      v.addColorStop(.42, "rgba(23,23,23,.66)");
-      v.addColorStop(1, "rgba(23,23,23,0)");
+      const hush = dark ? "23,23,23" : "247,242,230";
+      v.addColorStop(0, `rgba(${hush},.92)`);
+      v.addColorStop(.42, `rgba(${hush},.66)`);
+      v.addColorStop(1, `rgba(${hush},0)`);
       ctx!.fillStyle = v;
       ctx!.fillRect(0, 0, W, H);
     }
@@ -171,6 +178,7 @@ export default function Linework() {
     sec.addEventListener("touchmove", pointer, { passive: true });
     sec.addEventListener("pointerleave", leave, { passive: true });
     addEventListener("resize", resize, { passive: true });
+    scheme.addEventListener("change", resize); // redraws, and rebuilds the gradient
 
     resize();
     readScroll();
@@ -199,6 +207,7 @@ export default function Linework() {
       sec.removeEventListener("touchmove", pointer);
       sec.removeEventListener("pointerleave", leave);
       removeEventListener("resize", resize);
+      scheme.removeEventListener("change", resize);
     };
   }, []);
 

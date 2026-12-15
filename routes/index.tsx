@@ -127,24 +127,9 @@ export default function Home(_props: PageProps<HomeProps>) {
         </FullHeightSection>
         <FullHeightSection class="relative">
           <Linework />
-          <div
-            data-animation="animate__flipInX"
-            class="items-center justify-center p-6 m-auto my-20 text-gray-100 bg-gray-900 max-w-xl glass-form justify-items-center grid rounded-md gap-3 md:gap-5 backdrop-blur backdrop-brightness-75"
-          >
-            <h2
-              id="lets_link_up"
-              class="text-yellow-300 text-5xl md:text-6xl lg:text-7xl font-display"
-            >
-              Let's link up
-            </h2>
-            <p class="text-lg md:text-xl">
-              Reach out to me, let me know about your idea, and how to contact
-              you (I won't spam you).
-            </p>
-            <ContactForm
-              captchaSiteKey={Deno.env.get("CAPTCHA_SITE_KEY") as string}
-            />
-          </div>
+          <ContactForm
+            captchaSiteKey={Deno.env.get("CAPTCHA_SITE_KEY") as string}
+          />
         </FullHeightSection>
         <Footer />
       </main>
