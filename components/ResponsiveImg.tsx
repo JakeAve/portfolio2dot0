@@ -1,6 +1,6 @@
 import { JSX } from "preact";
 
-interface ResponsiveImgProps extends JSX.HTMLAttributes<HTMLImageElement> {
+interface ResponsiveImgProps extends JSX.ImgHTMLAttributes<HTMLImageElement> {
   srcName: string;
   /** A `${srcName}-dark-*.webp` set exists, used when the OS is in dark mode */
   hasDark?: boolean;
