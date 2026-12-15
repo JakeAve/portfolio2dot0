@@ -10,6 +10,14 @@ const sections: CarouselSecProps[] = [
     srcName: "/portfolio-screenshots/schoolai",
   },
   {
+    alt: "Wynkyn",
+    caption: "Wynkyn",
+    href: "https://jakeave.github.io/wynkyn/",
+    linkText: "jakeave.github.io/wynkyn",
+    srcName: "/portfolio-screenshots/wynkyn",
+    hasDark: true,
+  },
+  {
     alt: "Solar System Generator",
     caption: "Solar System Generator",
     href: "https://jakeave.github.io/star-system-generator/",
