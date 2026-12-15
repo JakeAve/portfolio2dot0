@@ -1,6 +1,7 @@
 interface ResendEmail {
   from: string;
   to: string[];
+  reply_to?: string;
   subject: string;
   html: string;
   attachments?: {
