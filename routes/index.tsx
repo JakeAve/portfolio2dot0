@@ -11,6 +11,7 @@ import { SkillsListItem } from "../components/SkillsListItem.tsx";
 import ContactForm from "../islands/ContactForm.tsx";
 import PageLoading from "../islands/PageLoading.tsx";
 import Linework from "../islands/Linework.tsx";
+import { TITLE } from "../utils/meta.ts";
 
 interface HomeProps {
   start: number;
@@ -20,7 +21,7 @@ export default function Home(_props: PageProps<HomeProps>) {
   return (
     <>
       <Head>
-        <title>Jake's Portfolio</title>
+        <title>{TITLE}</title>
       </Head>
       <main>
         <FullHeightSection
@@ -60,9 +61,9 @@ export default function Home(_props: PageProps<HomeProps>) {
             data-animation="animate__fadeInRight"
             class="px-4 py-2 my-4 text-3xl bg-gray-100/20 rounded max-w-screen-md md:text-4xl dark:bg-gray-900/20 backdrop-blur dark:mix-blend-overlay"
           >
-            I'm a full-stack engineer with 8+ years scaling Node.js and
-            TypeScript services, now focused on LLM and agent infrastructure —
-            MCP servers, agent SDKs, and LLM observability. I work in these
+            I'm an AI engineer building LLM and agent infrastructure: MCP
+            servers, agent SDKs, and LLM observability. Behind that are 8+ years
+            scaling Node.js and TypeScript services. I work in these
             technologies:
           </p>
           <ul class="flex flex-row flex-wrap py-2 my-4 gap-2 max-w-screen-md">
