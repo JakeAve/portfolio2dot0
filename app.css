@@ -189,34 +189,6 @@ footer {
   left: 0;
 }
 
-#stars {
-  height: 100%;
-  width: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
-@keyframes flydown {
-  0% {
-    transform: translateY(0vh);
-  }
-  100% {
-    transform: translateY(100vh);
-  }
-}
-
-.star {
-  --star-time: 1s;
-  height: 5px;
-  width: 5px;
-  background-color: white;
-  position: absolute;
-  top: 0px;
-  left: var(--star-left);
-  animation: flydown var(--star-time) infinite linear;
-}
-
 #spaceship-container {
   position: absolute;
   height: 100%;
@@ -224,7 +196,7 @@ footer {
   top: 0;
   left: 0;
   z-index: 0;
-  cursor: crosshair;
+  pointer-events: none;
 }
 
 #spaceship {
@@ -357,28 +329,6 @@ footer {
   }
   100% {
     transform: rotate(181deg);
-  }
-}
-
-.slider {
-  display: flex;
-  scroll-snap-type: x mandatory;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
-  cursor: grab;
-  align-items: center;
-}
-
-.slider > * {
-  flex: 1 0 50vw;
-  scroll-snap-align: center;
-}
-
-@media (min-width: 640px) {
-  .slider > * {
-    flex: 1 0 25rem;
-    scroll-snap-align: center;
   }
 }
 
