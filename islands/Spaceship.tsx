@@ -8,18 +8,21 @@ export default function Spaceship() {
     const ship = shipRef.current!;
     const rotator = ship.firstElementChild as HTMLElement;
     let x = ship.offsetLeft;
-    let target = x;
+    let target = x + ship.offsetWidth / 2;
     let raf = 0;
+    let lastStep = 1;
 
     const tick = () => {
       const max = (ship.parentElement?.clientWidth ?? innerWidth) -
         ship.offsetWidth;
       const goal = Math.max(0, Math.min(max, target - ship.offsetWidth / 2));
       const step = Math.max(-4, Math.min(4, goal - x));
+      raf = requestAnimationFrame(tick);
+      if (!step && !lastStep) return;
+      lastStep = step;
       x += step;
       ship.style.left = `${x}px`;
       rotator.style.transform = `rotate(${step * 2.5}deg)`;
-      raf = requestAnimationFrame(tick);
     };
     const onMove = (e: PointerEvent) => target = e.clientX;
     const onDown = (e: PointerEvent) => {

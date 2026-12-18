@@ -468,7 +468,7 @@ export default function Hyperspace() {
       <dialog
         ref={dialogRef}
         aria-labelledby="preview-title"
-        class="m-auto p-0 bg-transparent max-w-none max-h-none overflow-visible backdrop:bg-black/70"
+        class="m-auto p-0 bg-transparent max-w-none max-h-dvh overflow-y-auto backdrop:bg-black/70"
         // Clicking the backdrop (the dialog itself, outside the card) closes it.
         onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
       >
