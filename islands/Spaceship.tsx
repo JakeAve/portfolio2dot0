@@ -1,107 +1,55 @@
-import { IS_BROWSER } from "fresh/runtime";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useRef } from "preact/hooks";
 
+/** Background toy: follows the pointer and fires on any click, anywhere on the page. */
 export default function Spaceship() {
-  const spaceshipRef = useRef<null | HTMLDivElement>(null);
-  const [pointerX, setPointerX] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const shipRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      const spaceship = spaceshipRef.current as HTMLImageElement;
-      const spaceshipRect = spaceship.getBoundingClientRect();
-      const spaceshipCenter = (spaceshipRect.right - spaceshipRect.left) / 2 +
-        spaceshipRect.left;
-      const rotator = spaceship.querySelector(
-        "#rotate-container",
-      ) as HTMLDivElement;
-      if (Math.abs(pointerX - spaceshipCenter) < 3) {
-        rotator.style.transform = "rotate(0deg)";
-        return;
-      }
-      if (
-        pointerX > spaceshipCenter &&
-        spaceshipRect.right < globalThis.innerWidth
-      ) {
-        spaceship.style.left = spaceshipRect.left + 1 + "px";
-        rotator.style.transform = "rotate(10deg)";
-      }
-      if (pointerX < spaceshipCenter && spaceshipRect.left > 0) {
-        spaceship.style.left = spaceshipRect.left - 1 + "px";
-        rotator.style.transform = "rotate(-10deg)";
-      }
-      if (!isPlaying) {
-        clearInterval(interval);
-        rotator.style.transform = "rotate(0deg)";
-      }
-    }, 1);
-    return () => clearInterval(interval);
-  }, [spaceshipRef.current, pointerX, isPlaying]);
+    const ship = shipRef.current!;
+    const rotator = ship.firstElementChild as HTMLElement;
+    let x = ship.offsetLeft;
+    let target = x;
+    let raf = 0;
 
-  const setXCoor = (e: PointerEvent) => {
-    setPointerX(e.x);
-  };
+    const tick = () => {
+      const max = (ship.parentElement?.clientWidth ?? innerWidth) -
+        ship.offsetWidth;
+      const goal = Math.max(0, Math.min(max, target - ship.offsetWidth / 2));
+      const step = Math.max(-4, Math.min(4, goal - x));
+      x += step;
+      ship.style.left = `${x}px`;
+      rotator.style.transform = `rotate(${step * 2.5}deg)`;
+      raf = requestAnimationFrame(tick);
+    };
+    const onMove = (e: PointerEvent) => target = e.clientX;
+    const onDown = (e: PointerEvent) => {
+      target = e.clientX;
+      const laser = document.createElement("div");
+      laser.className = "space-laser";
+      laser.style.left = `${x + ship.offsetWidth / 2}px`;
+      ship.parentElement?.append(laser);
+      setTimeout(() => laser.remove(), 450);
+    };
 
-  const pointerLeave = () => {
-    setIsPlaying(false);
-  };
-
-  const pointerEnter = () => {
-    setIsPlaying(true);
-  };
-
-  const shootLaser = () => {
-    const spaceship = spaceshipRef.current as HTMLImageElement;
-    const spaceshipRect = spaceship.getBoundingClientRect();
-    const spaceshipCenter = (spaceshipRect.right - spaceshipRect.left) / 2 +
-      spaceshipRect.left;
-    const laser = document.createElement("div");
-    laser.classList.add("space-laser");
-    laser.style.left = spaceshipCenter + "px";
-    spaceship.parentElement?.append(laser);
-    setTimeout(() => {
-      laser.remove();
-    }, 450);
-  };
-
-  if (IS_BROWSER) {
-    useEffect(() => {
-      // @ts-ignore custom event stuff
-      const moveEvent = (e) => {
-        // @ts-ignore custom event details is fine
-        setXCoor(e.detail as number);
-      };
-
-      globalThis.addEventListener("spaceship-move", moveEvent);
-      globalThis.addEventListener("spaceship-laser", shootLaser);
-
-      return () => {
-        globalThis.removeEventListener("spaceship-move", moveEvent);
-
-        globalThis.removeEventListener("spaceship-laser", shootLaser);
-      };
-    }, [setXCoor]);
-  }
+    raf = requestAnimationFrame(tick);
+    addEventListener("pointermove", onMove, { passive: true });
+    addEventListener("pointerdown", onDown, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener("pointermove", onMove);
+      removeEventListener("pointerdown", onDown);
+    };
+  }, []);
 
   return (
-    <div
-      id="spaceship-container"
-      onPointerMove={setXCoor}
-      onPointerLeave={pointerLeave}
-      onPointerEnter={pointerEnter}
-      onPointerUp={shootLaser}
-      onPointerDown={(e) => {
-        setXCoor(e);
-        shootLaser();
-      }}
-    >
-      <div id="spaceship" ref={spaceshipRef}>
+    <div id="spaceship-container" aria-hidden="true">
+      <div id="spaceship" ref={shipRef}>
         <div id="rotate-container">
           <img
             src="/imgs/usa-spaceship-xs.webp"
             height={50}
             width={50}
-            alt="spaceship"
+            alt=""
           />
           <div class="fire-container">
             <div class="red flame"></div>

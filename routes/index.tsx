@@ -2,8 +2,7 @@ import type { PageProps } from "fresh";
 import { Head } from "fresh/runtime";
 import { FullHeightSection } from "../components/FullHeightSection.tsx";
 import Cube from "../islands/Cube.tsx";
-import Carousel from "../islands/Carousel.tsx";
-import { Stars } from "../components/Stars.tsx";
+import Hyperspace from "../islands/Hyperspace.tsx";
 import { Footer } from "../components/Footer.tsx";
 import { SocialIcons } from "../components/SocialIcons.tsx";
 import Animations from "../islands/Animations.tsx";
@@ -107,25 +106,7 @@ export default function Home(_props: PageProps<HomeProps>) {
             ].map((text) => <SkillsListItem text={text} />)}
           </ul>
         </FullHeightSection>
-        <FullHeightSection class="relative overflow-x-visible bg-gray-900">
-          <Stars />
-          <h2
-            id="what_i_do"
-            data-animation="animate__lightSpeedInRight"
-            class="relative flex text-gray-100 pointer-events-none md:text-9xl text-8xl font-techno"
-          >
-            What I do
-          </h2>
-          <p
-            data-animation="animate__lightSpeedInLeft"
-            class="relative mt-4 text-xl text-gray-100 pointer-events-none md:mt-6 max-w-screen-md md:text-3xl"
-          >
-            I breathe life into your ideas. I've worked on projects ranging from
-            video conferencing to games to commerce. Take a look at some of my
-            projects.
-          </p>
-          <Carousel />
-        </FullHeightSection>
+        <Hyperspace />
         <FullHeightSection class="relative">
           <Linework />
           <ContactForm
