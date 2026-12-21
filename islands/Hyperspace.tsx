@@ -279,6 +279,10 @@ function CardBody(
   );
 }
 
+const ScrollArrow = () => (
+  <span class="inline-block animate-bounce motion-reduce:animate-none">↓</span>
+);
+
 export default function Hyperspace() {
   const sectionRef = useRef<HTMLElement>(null);
   const scrollerRef = useRef<HTMLElement | null>(null);
@@ -395,7 +399,7 @@ export default function Hyperspace() {
             video conferencing to games to commerce.
           </p>
           <p class="mt-8 text-2xl tracking-widest text-yellow-300 font-techno">
-            KEEP SCROLLING ↓
+            KEEP SCROLLING <ScrollArrow />
           </p>
         </div>
 
@@ -439,6 +443,20 @@ export default function Hyperspace() {
             ))}
           </ul>
         </div>
+
+        <p
+          aria-hidden="true"
+          class="absolute bottom-6 right-6 text-lg tracking-widest text-yellow-300 font-techno pointer-events-none transition-opacity"
+          style={{
+            zIndex: 300,
+            opacity: active >= 1 && active < STOPS &&
+                Math.abs(p - active) < 0.2
+              ? 1
+              : 0,
+          }}
+        >
+          SCROLL <ScrollArrow />
+        </p>
 
         <div
           aria-hidden="true"
