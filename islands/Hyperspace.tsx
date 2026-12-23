@@ -174,7 +174,7 @@ const PROJECTS: Project[] = [
 const FEATURED = PROJECTS.slice(0, 3);
 const MORE = PROJECTS.slice(3);
 
-// Fixed seed so the server and the browser draw the same stars.
+// Fixed seed so every visit gets the same stars.
 let seed = 7;
 const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const STARS = Array.from({ length: 90 }, () => ({
@@ -183,6 +183,8 @@ const STARS = Array.from({ length: 90 }, () => ({
   z0: rand() * 3000,
   gold: rand() < 0.15,
 }));
+
+const PERSPECTIVE = 900;
 
 // One scroll stop for the intro, one per project, one for the "more" list.
 const STOPS = FEATURED.length + 2;
@@ -208,7 +210,57 @@ export function place(k: number, p: number, reduced: boolean) {
     opacity: o,
     zIndex: 100 + Math.round(d * 10),
     pointerEvents: a < 0.35 ? "auto" : "none",
+    // Without this the browser redraws the whole card at every new zoom level.
+    willChange: "transform",
   } as const;
+}
+
+/**
+ * Draw every star on one canvas (90 elements with their own 3D transforms are
+ * slow to composite). `len` is the streak length in px before perspective.
+ */
+function drawStars(
+  cv: HTMLCanvasElement,
+  p: number,
+  len: number,
+  reduced: boolean,
+) {
+  const ctx = cv.getContext("2d");
+  if (!ctx) return;
+  const w = cv.clientWidth;
+  const h = cv.clientHeight;
+  const dpr = devicePixelRatio || 1;
+  const pw = Math.round(w * dpr);
+  const ph = Math.round(h * dpr);
+  if (cv.width !== pw) cv.width = pw;
+  if (cv.height !== ph) cv.height = ph;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  ctx.lineCap = "round";
+  const css = getComputedStyle(cv);
+  const gold = css.getPropertyValue("--color-yellow-300");
+  const gray = css.getPropertyValue("--color-gray-200");
+  const R = Math.max(w, h);
+  for (const s of STARS) {
+    const z = reduced
+      ? s.z0 - 2400
+      : ((s.z0 + Math.max(0, p) * 1400) % 3000) - 2400;
+    const scale = PERSPECTIVE / (PERSPECTIVE - z);
+    const dist = 40 + s.r * R * 0.9;
+    const cos = Math.cos(s.a);
+    const sin = Math.sin(s.a);
+    const x = w / 2 + (1 + cos * dist) * scale;
+    const y = h / 2 + (len / 2 + sin * dist) * scale;
+    // The round caps add the rest. Never 0: canvas skips zero-length lines.
+    const half = Math.max(0.01, (len / 2 - 1) * scale);
+    ctx.globalAlpha = Math.min(1, (z + 2400) / 500) * 0.9;
+    ctx.strokeStyle = s.gold ? gold : gray;
+    ctx.lineWidth = 2 * scale;
+    ctx.beginPath();
+    ctx.moveTo(x - cos * half, y - sin * half);
+    ctx.lineTo(x + cos * half, y + sin * half);
+    ctx.stroke();
+  }
 }
 
 const srcSet = (name: string) => `${name}-md.webp 480w, ${name}-lg.webp 800w`;
@@ -285,8 +337,9 @@ const ScrollArrow = () => (
 
 export default function Hyperspace() {
   const sectionRef = useRef<HTMLElement>(null);
+  const starsRef = useRef<HTMLCanvasElement>(null);
   const scrollerRef = useRef<HTMLElement | null>(null);
-  const [view, setView] = useState({ p: 0, v: 0, w: 1280, h: 800 });
+  const [p, setP] = useState(0);
   const [reduced, setReduced] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [preview, setPreview] = useState(MORE[0]);
@@ -297,7 +350,32 @@ export default function Hyperspace() {
     const scroller = sec.closest("main") as HTMLElement;
     scrollerRef.current = scroller;
     const mq = matchMedia("(prefers-reduced-motion: reduce)");
-    const onMq = () => setReduced(mq.matches);
+
+    // Star streaks ease toward the scroll speed over 300ms, also after it stops.
+    let starP = 0;
+    let len = 2;
+    let from = 2;
+    let to = 2;
+    let since = 0;
+    let starRaf = 0;
+    const stars = (target = to) => {
+      cancelAnimationFrame(starRaf);
+      const now = performance.now();
+      const t = Math.min(1, (now - since) / 300);
+      len = from + (to - from) * (1 - (1 - t) ** 1.7);
+      if (target !== to) {
+        from = len;
+        to = target;
+        since = now;
+      }
+      drawStars(starsRef.current!, starP, mq.matches ? 2 : len, mq.matches);
+      if (now - since < 300) starRaf = requestAnimationFrame(() => stars());
+    };
+
+    const onMq = () => {
+      setReduced(mq.matches);
+      stars();
+    };
     onMq();
     mq.addEventListener("change", onMq);
 
@@ -313,21 +391,28 @@ export default function Hyperspace() {
       lastTop = top;
       // Until -0.2 the eclipse still covers this section.
       if (p < -0.2 || p > STOPS + 0.5) return;
-      setView({ p, v, w: sec.clientWidth, h });
+      setP(p);
+      starP = p;
+      stars(2 + Math.min(80, v * 0.9));
       clearTimeout(timer);
-      timer = setTimeout(() => setView((o) => ({ ...o, v: 0 })), 140);
+      timer = setTimeout(() => stars(2), 140);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
+    const onResize = () => {
+      stars();
+      onScroll();
+    };
     update();
     scroller.addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
+    addEventListener("resize", onResize);
     return () => {
       scroller.removeEventListener("scroll", onScroll);
-      removeEventListener("resize", onScroll);
+      removeEventListener("resize", onResize);
       mq.removeEventListener("change", onMq);
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(starRaf);
       clearTimeout(timer);
     };
   }, []);
@@ -343,8 +428,6 @@ export default function Hyperspace() {
     });
   };
 
-  const { p, v, w, h } = view;
-  const R = Math.max(w, h);
   const active = Math.round(p);
   const intro = place(0, p, reduced);
   const outro = place(STOPS - 1, p, reduced);
@@ -364,29 +447,13 @@ export default function Hyperspace() {
       ))}
       <div
         class="sticky top-0 h-screen overflow-hidden"
-        style={{ perspective: "900px" }}
+        style={{ perspective: `${PERSPECTIVE}px` }}
       >
-        {STARS.map((s) => {
-          const z = reduced
-            ? s.z0 - 2400
-            : ((s.z0 + Math.max(0, p) * 1400) % 3000) - 2400;
-          const dist = 40 + s.r * R * 0.9;
-          return (
-            <div
-              aria-hidden="true"
-              class={"absolute left-1/2 top-1/2 w-0.5 rounded pointer-events-none " +
-                (s.gold ? "bg-yellow-300" : "bg-gray-200")}
-              style={{
-                height: `${reduced ? 2 : 2 + Math.min(80, v * 0.9)}px`,
-                opacity: Math.min(1, (z + 2400) / 500) * 0.9,
-                transform: `translate3d(${Math.cos(s.a) * dist}px, ${
-                  Math.sin(s.a) * dist
-                }px, ${z}px) rotate(${s.a * 180 / Math.PI - 90}deg)`,
-                transition: "height 0.3s ease-out",
-              }}
-            />
-          );
-        })}
+        <canvas
+          ref={starsRef}
+          aria-hidden="true"
+          class="absolute inset-0 w-full h-full pointer-events-none"
+        />
 
         <Spaceship />
 
