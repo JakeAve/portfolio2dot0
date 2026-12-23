@@ -1,12 +1,11 @@
 import type { PageProps } from "fresh";
 import { Head } from "fresh/runtime";
 import { FullHeightSection } from "../components/FullHeightSection.tsx";
-import Cube from "../islands/Cube.tsx";
+import Eclipse from "../islands/Eclipse.tsx";
 import Hyperspace from "../islands/Hyperspace.tsx";
 import { Footer } from "../components/Footer.tsx";
 import { SocialIcons } from "../components/SocialIcons.tsx";
 import Animations from "../islands/Animations.tsx";
-import { SkillsListItem } from "../components/SkillsListItem.tsx";
 import ContactForm from "../islands/ContactForm.tsx";
 import PageLoading from "../islands/PageLoading.tsx";
 import Linework from "../islands/Linework.tsx";
@@ -47,66 +46,13 @@ export default function Home(_props: PageProps<HomeProps>) {
             PGP Fingerprint: 20C8 F929 9F59 0004 0E48 C12C 454F 0481 E4D4 017F
           </pre>
         </FullHeightSection>
-        <FullHeightSection class="relative text-gray-800 bg-yellow-200 dark:bg-yellow-700 dark:text-gray-50 who-i-am-sec">
-          <Cube />
-          <h2
-            id="who_i_am"
-            data-animation="animate__fadeInLeft"
-            class="inline-block px-4 py-2 text-red-600 rounded dark:mix-blend-overlay dark:bg-gray-900/20 who-i-am-title text-7xl md:text-8xl dark:text-red-50 font-retro backdrop-blur"
-          >
-            Who I am
-          </h2>
-          <p
-            data-animation="animate__fadeInRight"
-            class="px-4 py-2 my-4 text-3xl bg-gray-100/20 rounded max-w-screen-md md:text-4xl dark:bg-gray-900/20 backdrop-blur dark:mix-blend-overlay"
-          >
-            I'm an AI engineer building LLM and agent infrastructure: MCP
-            servers, agent SDKs, and LLM observability. Behind that are 8+ years
-            scaling Node.js and TypeScript services. I work in these
-            technologies:
-          </p>
-          <ul class="flex flex-row flex-wrap py-2 my-4 gap-2 max-w-screen-md">
-            {[
-              "MCP",
-              "LangGraph",
-              "Agent Orchestration",
-              "A2A",
-              "LLM Observability",
-              "Prompt Versioning",
-              "Model Evaluation",
-              "Speech-to-Text",
-              "Ollama",
-              "AWS",
-              "CI/CD",
-              "CSS",
-              "Datadog",
-              "Deno",
-              "Docker",
-              "ExpressJS",
-              "Firebase",
-              "Fresh",
-              "GraphQL",
-              "HTML",
-              "Jest",
-              "Kubernetes",
-              "MongoDB",
-              "Next.js",
-              "Node.js",
-              "OAuth",
-              "Postgres",
-              "RBAC",
-              "React",
-              "Redis",
-              "RESTful APIs",
-              "THREE JS",
-              "Tailwind",
-              "Typescript",
-              "WebRTC",
-              "WebSockets",
-            ].map((text) => <SkillsListItem text={text} />)}
-          </ul>
-        </FullHeightSection>
-        <Hyperspace />
+        <div class="bg-gray-900">
+          <Eclipse />
+          {/* Tucked under the eclipse's last screen, which opens onto it */}
+          <div class="-mt-[100vh]">
+            <Hyperspace />
+          </div>
+        </div>
         <FullHeightSection class="relative">
           <Linework />
           <ContactForm

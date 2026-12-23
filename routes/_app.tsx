@@ -20,7 +20,7 @@ export default function App({ Component }: PageProps) {
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Belgrano&family=Handjet:wght@300&family=Lato:wght@100;300;400;700&family=Monoton&family=Raleway+Dots&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Belgrano&family=Handjet:wght@300&family=Josefin+Sans&family=Lato:wght@100;300;400;700&family=Limelight&family=Monoton&family=Raleway+Dots&display=swap"
           rel="stylesheet"
         />
         <link rel="stylesheet" href="/animate.css" />

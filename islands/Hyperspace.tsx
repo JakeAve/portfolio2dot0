@@ -311,7 +311,8 @@ export default function Hyperspace() {
       const p = -top / h;
       const v = Math.min(120, Math.abs(top - lastTop));
       lastTop = top;
-      if (p < -1.5 || p > STOPS + 0.5) return;
+      // Until -0.2 the eclipse still covers this section.
+      if (p < -0.2 || p > STOPS + 0.5) return;
       setView({ p, v, w: sec.clientWidth, h });
       clearTimeout(timer);
       timer = setTimeout(() => setView((o) => ({ ...o, v: 0 })), 140);

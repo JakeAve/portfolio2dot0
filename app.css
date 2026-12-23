@@ -6,6 +6,10 @@
   --font-techno: "Handjet", cursive;
   --font-sans: "Lato", sans-serif;
   --font-serif: "Belgrano", serif;
+  --font-deco: "Limelight", serif;
+
+  --color-ink: #3a1a06;
+  --color-cream: #fff3dc;
 
   --color-gray-50: #fafafa;
   --color-gray-100: #f5f5f5;
@@ -181,12 +185,16 @@ footer {
   }
 }
 
-#the-cube {
-  height: 100%;
-  width: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
+/* Three stepped lines */
+.deco-rule {
+  --bar: linear-gradient(currentColor 0 0);
+  display: block;
+  width: min(100%, 15rem);
+  height: 17px;
+  margin-block: 1.25rem;
+  background: var(--bar) 0 0 / 100% 3px, var(--bar) 0 7px / 66% 3px,
+    var(--bar) 0 14px / 33% 3px;
+  background-repeat: no-repeat;
 }
 
 #spaceship-container {

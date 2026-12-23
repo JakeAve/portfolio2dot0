@@ -6,8 +6,7 @@
     "preview": "deno serve -A _fresh/server.js",
     "email-art": "sh ./scripts/emailArt.sh",
     "email-preview": "deno run --env-file=.env -A ./scripts/previewEmails.ts",
-    "imgs": "deno run --allow-read --allow-write=./static --allow-env --allow-run ./scripts/convertImages.ts",
-    "textures": "deno run --allow-read --allow-write=./static --allow-env --allow-run ./scripts/convertTextures.ts"
+    "imgs": "deno run --allow-read --allow-write=./static --allow-env --allow-run ./scripts/convertImages.ts"
   },
   "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "preact" },
   "imports": {
@@ -17,8 +16,6 @@
     "preact/": "npm:/preact@^10.29.1/",
     "@preact/signals": "npm:@preact/signals@^2.9.0",
     "tailwindcss": "npm:tailwindcss@^4.3.1",
-    "three": "npm:three@^0.184.0",
-    "three/": "npm:three/",
     "@std/dotenv": "jsr:@std/dotenv@^0.225.7",
     "@tailwindcss/vite": "npm:@tailwindcss/vite@^4.3.1",
     "vite": "npm:vite@^7.3.5",
