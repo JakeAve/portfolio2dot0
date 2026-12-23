@@ -70,7 +70,7 @@ export const smooth = (a: number, b: number, v: number) => {
 
 /** Where the sun sits at scroll position `p` (in stops), in CSS px. */
 export function pose(w: number, h: number, p: number) {
-  const narrow = w <= 800;
+  const narrow = h >= w; // matches the `landscape:` classes on the text
   const m = min(w, h) / 2;
   const toCentre = smooth(.05, .95, p);
   const toLeft = smooth(.05, .95, p - 1);
@@ -286,7 +286,7 @@ export function createScene(canvas: HTMLCanvasElement) {
     const r0 = R * lerp(1.27, 1.24, toLeft);
     const small = lerp(
       min((m - full * 1.27 - 6) / widest, m * .066),
-      narrow ? 10 : h * .0195,
+      narrow ? max(10, w * .014) : h * .0195,
       toLeft,
     );
     const big = min(

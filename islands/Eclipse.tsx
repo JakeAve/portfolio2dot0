@@ -65,13 +65,14 @@ export default function Eclipse() {
     };
 
     const frame = (now: number) => {
-      raf = visible && draw ? requestAnimationFrame(frame) : 0;
+      raf = visible ? requestAnimationFrame(frame) : 0;
       const gap = last ? now - last : 16;
       last = now;
-      // Drop resolution on devices that can't keep up.
+      // Drop resolution on devices that can't keep up. Not below 1.5: a phone
+      // saving power caps at 30 fps and looks the same from here.
       slow = gap > 24 && gap < 200 ? slow + 1 : Math.max(0, slow - 1);
-      if (slow > 20 && maxDpr > 1) {
-        maxDpr -= .5;
+      if (slow > 20 && maxDpr > 1.5) {
+        maxDpr = 1.5;
         slow = 0;
       }
       const dt = Math.min(.05, gap / 1000);
@@ -89,6 +90,10 @@ export default function Eclipse() {
       canvas.style.opacity = String(
         still ? 1 - smooth(.2, .5, Math.abs(clamp(p, 0, END) - shown)) : 1,
       );
+      // What the canvas fades to; pale yellow would flash between dark stops.
+      stage.style.backgroundColor = still && p > .5
+        ? "var(--color-gray-900)"
+        : "";
       const text = 1 - smooth(.1, .42, p);
       copy.style.opacity = String(text);
       copy.style.visibility = text ? "visible" : "hidden";
@@ -101,9 +106,11 @@ export default function Eclipse() {
       stage.style.opacity = String(cover);
       stage.style.visibility = cover ? "visible" : "hidden";
     };
+    // Runs even with nothing to draw, so the stage always clears the way.
     const wake = () => {
-      if (visible && draw && !raf) {
+      if (visible && !raf) {
         last = 0;
+        p = NaN; // start where the scroll is, not where it was
         raf = requestAnimationFrame(frame);
       }
     };
@@ -113,7 +120,6 @@ export default function Eclipse() {
         draw = createScene(canvas);
         // Touch every phase once now, so nothing stutters mid-scroll.
         for (const at of [.8, 1, 3, 5.5, 0]) render(at);
-        wake();
       } catch (err) {
         console.error(err);
         setPlain(true);
@@ -180,7 +186,7 @@ export default function Eclipse() {
           ref={copyRef}
           class={"pointer-events-auto " + (plain
             ? "max-w-screen-md"
-            : "absolute inset-x-9 top-16 min-[801px]:right-auto min-[801px]:left-[5vw] min-[801px]:top-1/2 min-[801px]:-translate-y-1/2 min-[801px]:w-[min(29vw,26rem)]")}
+            : "absolute inset-x-9 top-16 landscape:right-auto landscape:left-[5vw] landscape:top-1/2 landscape:-translate-y-1/2 landscape:w-[clamp(17rem,29vw,26rem)] portrait:max-w-xl")}
         >
           <h2
             id="who_i_am"

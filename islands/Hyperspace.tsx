@@ -338,7 +338,9 @@ export default function Hyperspace() {
     const sec = sectionRef.current;
     if (!scroller || !sec) return;
     const top = sec.getBoundingClientRect().top;
-    scroller.scrollTo({ top: scroller.scrollTop + top + k * view.h });
+    scroller.scrollTo({
+      top: scroller.scrollTop + top + k * scroller.clientHeight,
+    });
   };
 
   const { p, v, w, h } = view;

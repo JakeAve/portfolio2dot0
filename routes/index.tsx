@@ -5,7 +5,6 @@ import Eclipse from "../islands/Eclipse.tsx";
 import Hyperspace from "../islands/Hyperspace.tsx";
 import { Footer } from "../components/Footer.tsx";
 import { SocialIcons } from "../components/SocialIcons.tsx";
-import Animations from "../islands/Animations.tsx";
 import ContactForm from "../islands/ContactForm.tsx";
 import PageLoading from "../islands/PageLoading.tsx";
 import Linework from "../islands/Linework.tsx";
@@ -61,7 +60,6 @@ export default function Home(_props: PageProps<HomeProps>) {
         </FullHeightSection>
         <Footer />
       </main>
-      <Animations />
       <PageLoading />
     </>
   );
