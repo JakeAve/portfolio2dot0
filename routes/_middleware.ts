@@ -34,7 +34,7 @@ function buildCSP(nonce?: string): string {
     "font-src 'self' https://fonts.gstatic.com/",
     "style-src 'self' 'unsafe-inline' https://fonts.gstatic.com/ https://fonts.googleapis.com/",
     "frame-src https://www.google.com/",
-    "img-src 'self' https://usefresh.dev/",
+    "img-src 'self'",
     "media-src 'self'",
   ].join("; ");
 }

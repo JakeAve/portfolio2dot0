@@ -81,14 +81,6 @@ export function Footer() {
         </a>
       </div>
       <div class="flex flex-col items-center mt-8 gap-4">
-        <a href="https://usefresh.dev" target="_blank">
-          <img
-            width="197"
-            height="37"
-            src="https://usefresh.dev/fresh-badge-dark.svg"
-            alt="Made with Fresh"
-          />
-        </a>
         <span class="dark:text-white">
           &copy; {new Date().getFullYear()} JakesPortfolio.dev
         </span>
